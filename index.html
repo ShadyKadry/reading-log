@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Reading Log</title>
+  <meta name="description" content="Log the page you're on. Streaks, a yearly goal and when you'll finish, offline.">
+  <meta name="theme-color" content="#11131f">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/now"><img src="icons/icon.svg" alt="" width="28" height="28"> Reading Log</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#/now"><span aria-hidden="true">&#x1F4D6;</span><span>Reading</span></a>
+      <a href="#/books"><span aria-hidden="true">&#x1F4DA;</span><span>Books</span></a>
+      <a href="#/stats"><span aria-hidden="true">&#x1F4CA;</span><span>Stats</span></a>
+      <a href="#/settings"><span aria-hidden="true">&#x2699;&#xFE0F;</span><span>Settings</span></a>
+    </nav>
+  </header>
+  <p class="demo-banner">Demo with sample data. Nothing you change is saved. <a href="./">Open your own</a></p>
+  <main id="app" tabindex="-1">
+    <noscript>Reading Log needs JavaScript.</noscript>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
