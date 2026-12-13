@@ -1,7 +1,19 @@
 // Settings: yearly goal, theme, backup, reset.
 
-import { download, onAction, onForm, toast } from '../ui.js';
+import { download, esc, onAction, onForm, toast } from '../ui.js';
 import { defaultState, exportJSON, importJSON } from '../store.js';
+
+function syncCard(ctx) {
+  const s = ctx.syncStatus();
+  const when = s.lastOk ? new Date(s.lastOk).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : null;
+  return `<section class="card">
+      <h2>Sync and backup</h2>
+      ${s.on ? `<p class="small">On, using Shift Rhythm's sync on this device: your books go into the same secret gist (encrypted with the same passphrase, if you set one), sync to your other devices, and are backed up by your home server every night. ${when ? `Last synced ${when}.` : ''}</p>
+        ${s.error ? `<p class="small"><strong>Problem:</strong> ${esc(s.error)}</p>` : ''}
+        <div class="buttons"><button class="btn" data-action="sync-now"${s.busy ? ' disabled' : ''}>Sync now</button></div>`
+      : `<p class="small">Off. Reading Log syncs through Shift Rhythm: set up sync in <a href="../shift-rhythm/#/settings">Shift Rhythm → Settings → Sync</a> in this browser. Nothing to enter here.</p>`}
+    </section>`;
+}
 
 export function render(root, ctx) {
   const { state } = ctx;
@@ -19,9 +31,11 @@ export function render(root, ctx) {
       </form>
     </section>
 
+    ${syncCard(ctx)}
+
     <section class="card">
       <h2>Your data</h2>
-      <p class="small">Everything stays in this browser. There's no account and nothing is sent anywhere. Export a backup now and then, and to move to another device.</p>
+      <p class="small">Everything is saved in this browser. With sync on (above), a copy also goes to your encrypted sync gist. Export a backup to keep your own copy.</p>
       <div class="buttons">
         <button class="btn" data-action="export">Export backup</button>
         <label class="btn">Import backup<input type="file" accept="application/json,.json" data-import hidden></label>
@@ -32,7 +46,7 @@ export function render(root, ctx) {
 
     <section class="card">
       <h2>About</h2>
-      <p class="small">Reading Log v1.0. Log the page you're on and it works out the rest. Made to go with
+      <p class="small">Reading Log v1.1. Log the page you're on and it works out the rest. Made to go with
         <a href="https://shadykadry.github.io/shift-rhythm/">Shift Rhythm</a>, whose Reading habit covers the daily minimum.
         <a href="https://github.com/ShadyKadry/reading-log">Source on GitHub</a> (MIT).</p>
     </section>
@@ -42,6 +56,7 @@ export function render(root, ctx) {
     prefs: (v) => ctx.update((s) => { s.settings.yearGoal = v.yearGoal ?? 0; s.settings.theme = v.theme; }, 'Saved'),
   });
   onAction(root, {
+    'sync-now'() { ctx.syncNow(); },
     export: () => download(`reading-log-backup-${ctx.today()}.json`, exportJSON(state)),
     reset: () => {
       if (confirm('Delete all books and reading sessions on this device? Export a backup first if you might want them.')) {

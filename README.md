@@ -28,7 +28,9 @@ Open the live app in Chrome on Android → menu → **Add to Home screen**. It w
 
 ## Your data
 
-Stored only in your browser (`localStorage`). No account, no server, no tracking. **Settings → Export backup** saves everything as JSON; **Import backup** restores it on any device.
+Stored in your browser (`localStorage`). No account and no tracking. **Settings → Export backup** saves everything as JSON; **Import backup** restores it on any device.
+
+**Sync (optional, nothing to set up here):** if [Shift Rhythm](https://github.com/ShadyKadry/shift-rhythm)’s sync is on in the same browser, Reading Log uses the same secret GitHub gist, token and passphrase (the apps share the site, so they share that setting) and keeps its data in its own file, `reading-log.json`, encrypted the same way. Newest copy wins; a device with the wrong passphrase never uploads. [Home](https://shadykadry.github.io/) shows your current book next to the other apps.
 
 ## Run it locally
 
