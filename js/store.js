@@ -11,7 +11,8 @@ export function defaultState() {
     version: SCHEMA_VERSION,
     settings: { yearGoal: 12, theme: 'auto' },
     books: [],     // { id, title, author, pages, status, addedAt, startedAt, finishedAt, rating, notes }
-    sessions: [],  // { id, bookId, date, fromPage, toPage, pages }
+    sessions: [],
+    updatedAt: 0,  // ms timestamp of the last change, for sync  // { id, bookId, date, fromPage, toPage, pages }
   };
 }
 
