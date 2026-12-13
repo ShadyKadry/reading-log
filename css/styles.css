@@ -144,3 +144,9 @@ body.demo .demo-banner { display: block; }
 .table th, .table td { text-align: left; padding: 0.4rem 0.3rem; border-bottom: 1px solid var(--border); }
 .table th { color: var(--muted); font-weight: 500; font-size: 0.8rem; }
 .table td:last-child, .table th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Home button: back to the page with all the apps (shadykadry.github.io) */
+.brand-wrap { display: flex; align-items: center; gap: 0.6rem; }
+.home-link { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; color: var(--muted);
+  border: 1px solid var(--border); background: var(--surface-2); }
+.home-link:hover, .home-link:focus-visible { color: var(--text); border-color: var(--accent); }
