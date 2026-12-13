@@ -1,6 +1,6 @@
 {
   "name": "reading-log",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "A small offline reading log: books, pages, streaks and a yearly goal.",
   "private": true,
   "type": "module",
