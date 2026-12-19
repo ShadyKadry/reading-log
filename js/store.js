@@ -9,7 +9,7 @@ export const uid = () =>
 export function defaultState() {
   return {
     version: SCHEMA_VERSION,
-    settings: { yearGoal: 12, theme: 'auto' },
+    settings: { yearGoal: 12, dailyGoal: 10, theme: 'auto' },
     books: [],     // { id, title, author, pages, status, addedAt, startedAt, finishedAt, rating, notes }
     sessions: [],
     updatedAt: 0,  // ms timestamp of the last change, for sync  // { id, bookId, date, fromPage, toPage, pages }

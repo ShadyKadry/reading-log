@@ -22,6 +22,7 @@ export function render(root, ctx) {
     <section class="card">
       <form class="form" data-form="prefs">
         <div class="form-row">
+          <label>Pages a day (daily goal)<input type="number" name="dailyGoal" min="1" max="500" value="${state.settings.dailyGoal ?? 10}"></label>
           <label>Books per year (0 = no goal)<input type="number" name="yearGoal" min="0" max="365" value="${state.settings.yearGoal}"></label>
           <label>Theme<select name="theme">
             ${['auto', 'dark', 'light'].map((t) => `<option value="${t}"${state.settings.theme === t ? ' selected' : ''}>${t === 'auto' ? 'Same as device' : t[0].toUpperCase() + t.slice(1)}</option>`).join('')}
@@ -53,7 +54,7 @@ export function render(root, ctx) {
   `;
 
   onForm(root, {
-    prefs: (v) => ctx.update((s) => { s.settings.yearGoal = v.yearGoal ?? 0; s.settings.theme = v.theme; }, 'Saved'),
+    prefs: (v) => ctx.update((s) => { s.settings.yearGoal = v.yearGoal ?? 0; s.settings.dailyGoal = Math.max(1, v.dailyGoal || 10); s.settings.theme = v.theme; }, 'Saved'),
   });
   onAction(root, {
     'sync-now'() { ctx.syncNow(); },

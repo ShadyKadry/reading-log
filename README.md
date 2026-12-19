@@ -4,6 +4,12 @@ Log the page you're on and it works out the rest: pages read, a streak, when you
 
 **Live app:** https://shadykadry.github.io/reading-log/ · **[Try it with sample data](https://shadykadry.github.io/reading-log/?demo)**
 
+## Read every day
+- **Daily page goal** (10 by default, change it in Settings) with a progress bar on the Now screen and ✓ on the days you hit it.
+- **Streak with freezes**: every 7 days in a row earns a freeze (hold 2); a missed day uses one, so a rough shift week doesn't break it.
+- **Reading timer**: tap “Read for 10 min” (or 5 / 20), put the phone down, and when it buzzes, log your page.
+- [Home](https://shadykadry.github.io/) shows your reading streak and today's pages, and the evening reminder mentions it if you haven't read yet.
+
 ## Why it exists
 
 [Shift Rhythm](https://github.com/ShadyKadry/shift-rhythm) already has a Reading habit with a daily page target per shift type. That covers *reading every day*. This covers the books themselves: what you're reading, how far you are, and what you finished this year. Goodreads and StoryGraph do this too, but they're social networks with accounts. This is a private log that lives on your phone.
