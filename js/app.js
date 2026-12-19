@@ -29,6 +29,7 @@ const ctx = {
   state,
   demo: DEMO,
   today: () => localTodayISO(),
+  render: () => render(),
   /** Mutate state, persist, re-render. */
   update(mutator, message) {
     mutator(state);

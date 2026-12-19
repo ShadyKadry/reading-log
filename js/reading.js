@@ -122,3 +122,61 @@ export function monthlyPages(sessions, year) {
   }
   return months;
 }
+
+// ---- Daily reading (Duolingo style) ----------------------------------------
+
+export const DEFAULT_DAILY_GOAL = 10; // pages
+export const FREEZE_EVERY = 7;
+export const MAX_FREEZES = 2;
+export const MILESTONES = [3, 7, 14, 30, 50, 100, 150, 200, 365, 500, 1000];
+
+/** Pages read on one day. */
+export const pagesOn = (sessions, iso) => sessions.reduce((sum, s) => (s.date === iso ? sum + s.pages : sum), 0);
+
+/**
+ * The reading streak with freezes: any reading keeps it going; every 7 days
+ * in a row earns a freeze (hold 2) that covers a missed day automatically.
+ * Today only counts once you've read, and not reading yet doesn't break it.
+ * Returns { current, best, freezes, frozen: Set, readToday, atRisk }.
+ */
+export function streakInfo(sessions, today) {
+  const byDay = pagesByDay(sessions);
+  const days = Object.keys(byDay).filter((d) => byDay[d] > 0 && d <= today).sort();
+  const out = { current: 0, best: 0, freezes: 0, frozen: new Set(), readToday: Boolean(byDay[today] > 0), atRisk: false };
+  if (!days.length) return out;
+  let streak = 0;
+  let since = 0;
+  let freezes = 0;
+  for (let d = days[0]; d <= today; d = addDays(d, 1)) {
+    if (byDay[d] > 0) {
+      streak += 1;
+      since += 1;
+      if (since >= FREEZE_EVERY) { since = 0; freezes = Math.min(MAX_FREEZES, freezes + 1); }
+    } else if (d !== today) {
+      if (streak > 0 && freezes > 0) { freezes -= 1; out.frozen.add(d); } else { streak = 0; since = 0; }
+    }
+    out.best = Math.max(out.best, streak);
+  }
+  return { ...out, current: streak, freezes, atRisk: streak > 0 && !out.readToday };
+}
+
+/** Today's goal: { pages, goal, left, met, pct }. */
+export function dailyGoal(sessions, today, goal = DEFAULT_DAILY_GOAL) {
+  const pages = pagesOn(sessions, today);
+  const g = Math.max(1, Number(goal) || DEFAULT_DAILY_GOAL);
+  return { pages, goal: g, left: Math.max(0, g - pages), met: pages >= g, pct: Math.min(100, Math.round((pages / g) * 100)) };
+}
+
+/** Days in a row (ending today or yesterday) on which the daily goal was met. */
+export function goalDaysInRow(sessions, today, goal = DEFAULT_DAILY_GOAL) {
+  const byDay = pagesByDay(sessions);
+  let day = (byDay[today] || 0) >= goal ? today : addDays(today, -1);
+  let n = 0;
+  while ((byDay[day] || 0) >= goal) { n += 1; day = addDays(day, -1); }
+  return n;
+}
+
+export const milestone = (n) => (MILESTONES.includes(n) ? n : null);
+
+/** A reading timer: { start (ms), minutes, bookId } -> seconds left (0 when done). */
+export const timerLeft = (timer, now = Date.now()) => (timer ? Math.max(0, Math.round((timer.start + timer.minutes * 60_000 - now) / 1000)) : null);
