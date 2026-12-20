@@ -39,7 +39,7 @@ export function render(root, ctx) {
       <p class="small">Everything is saved in this browser. With sync on (above), a copy also goes to your encrypted sync gist. Export a backup to keep your own copy.</p>
       <div class="buttons">
         <button class="btn" data-action="export">Export backup</button>
-        <label class="btn">Import backup<input type="file" accept="application/json,.json" data-import hidden></label>
+        <label class="btn">Import backup<input type="file" data-import hidden></label>
         <button class="btn btn-danger" data-action="reset">Delete everything</button>
       </div>
       ${ctx.demo ? '<p class="small muted">Demo mode: changes here aren\'t saved.</p>' : ''}
