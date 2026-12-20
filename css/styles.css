@@ -171,3 +171,5 @@ body.demo .demo-banner { display: block; }
 .celebrate-box.milestone { border-color: #ff9a3c; box-shadow: 0 0 40px rgb(255 154 60 / 0.35); }
 @keyframes pop { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .celebrate-box { animation: none; } }
+.isbn-row label { flex: 1; }
+.isbn-row input { width: 100%; }

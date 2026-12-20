@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0 (2026-12-20)
+
+- Add a book by ISBN: tap Look up and title, author and page count come from Open Library (free, no account). Fill in by hand if it isn't found.
+
 ## 1.2.0 (2026-12-19)
 - **Daily page goal** (default 10, in Settings) with a progress bar at the top of Now, and ✓ on the days you hit it.
 - **Streak freezes**: every 7 days in a row earns one (hold 2); a missed day uses it, so a rough shift week doesn't break the streak.
