@@ -19,7 +19,7 @@ Log the page you're on and it works out the rest: pages read, a streak, when you
 | Screen | What you get |
 |--------|--------------|
 | **Reading** | Every book you're reading with a progress bar. Type the page you're on (or tap +10 / +25), and it records how many pages you read. It estimates when you'll finish at your recent pace. Streak, pages in the last 7 days, and books this year against your goal. |
-| **Books** | Add books (title, author, pages), filter by Reading / Want to read / Finished / Dropped, rate them, add notes. Reaching the last page marks a book finished. |
+| **Books** | Add books (title, author, pages, or type the ISBN and tap *Look up* to fill them in from [Open Library](https://openlibrary.org/), free and without an account), filter by Reading / Want to read / Finished / Dropped, rate them, add notes. Reaching the last page marks a book finished. |
 | **Stats** | Pages per month for any year (with a table view), books finished with how long each took, average rating. |
 | **Settings** | Yearly goal, theme, backup and restore, delete everything. |
 
