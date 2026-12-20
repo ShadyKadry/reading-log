@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.3.1 (2026-12-20)
+- Import backup: the file picker no longer greys out files on Android phones, which often save them without a file type. Files the app can't read are still rejected with a message.
+
 ## 1.3.0 (2026-12-20)
 
 - Add a book by ISBN: tap Look up and title, author and page count come from Open Library (free, no account). Fill in by hand if it isn't found.
