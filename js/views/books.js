@@ -5,6 +5,7 @@ import { uid } from '../store.js';
 import { STATUSES } from '../reading.js';
 import { bookProgress, stars } from '../components.js';
 import { fmtDate } from '../dates.js';
+import { lookupIsbn } from '../isbn.js';
 
 let filter = 'reading'; // survives re-renders
 
@@ -58,6 +59,11 @@ export function render(root, ctx) {
     <section class="card">
       <h2>Add a book</h2>
       <form class="form" data-form="add">
+        <div class="inline-form isbn-row">
+          <label>ISBN (optional)<input name="isbn" inputmode="numeric" autocomplete="off" placeholder="978…"></label>
+          <button type="button" class="btn" data-action="isbn">Look up</button>
+          <span class="muted small" data-isbn-status></span>
+        </div>
         <div class="form-row">
           <label>Title<input name="title" required autocomplete="off"></label>
           <label>Author<input name="author" autocomplete="off"></label>
@@ -111,6 +117,20 @@ export function render(root, ctx) {
     }, 'Saved'),
   });
   onAction(root, {
+    async isbn(el) {
+      const form = el.closest('form');
+      const status = form.querySelector('[data-isbn-status]');
+      status.textContent = 'Looking it up…';
+      try {
+        const book = await lookupIsbn(form.elements.isbn.value);
+        form.elements.title.value = book.title;
+        form.elements.author.value = book.author;
+        if (book.pages) form.elements.pages.value = book.pages;
+        status.textContent = `Found: ${book.title}${book.pages ? `, ${book.pages} pages` : ''}. Check it, then Add book.`;
+      } catch (err) {
+        status.textContent = err.message;
+      }
+    },
     filter: (el) => { filter = el.dataset.f; ctx.update(() => {}); },
     delete: (el) => {
       const book = state.books.find((b) => b.id === el.dataset.id);

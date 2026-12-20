@@ -47,7 +47,7 @@ export function render(root, ctx) {
 
     <section class="card">
       <h2>About</h2>
-      <p class="small">Reading Log v1.1. Log the page you're on and it works out the rest. Made to go with
+      <p class="small">Reading Log v1.3. Log the page you're on and it works out the rest. Made to go with
         <a href="https://shadykadry.github.io/shift-rhythm/">Shift Rhythm</a>, whose Reading habit covers the daily minimum.
         <a href="https://github.com/ShadyKadry/reading-log">Source on GitHub</a> (MIT).</p>
     </section>
