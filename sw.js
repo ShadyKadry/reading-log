@@ -1,6 +1,6 @@
 // Offline support: network first (always fresh when online), cache as fallback.
 // Bump VERSION whenever any file below changes so phones pick up the update.
-const VERSION = 'v1.3.1';
+const VERSION = 'v1.3.2';
 const CACHE = `reading-log-${VERSION}`;
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/styles.css',

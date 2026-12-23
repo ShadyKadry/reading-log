@@ -70,6 +70,7 @@ function render() {
 // Sync through Shift Rhythm's connection (see sync.js): on start, when the
 // app comes back to the front, and a few seconds after each change.
 const syncState = { busy: false, lastOk: null, error: null };
+const joinSync = sync.joinTracker(SYNC_FILE);
 let syncTimer = null;
 function scheduleSync() {
   clearTimeout(syncTimer);
@@ -80,9 +81,11 @@ async function syncNow({ quiet = false } = {}) {
   if (!config || syncState.busy) return;
   syncState.busy = true;
   try {
-    const { action, remote } = await sync.syncOnce(SYNC_FILE, config, state);
+    const join = joinSync.needed(config);
+    const { action, remote } = await sync.syncOnce(SYNC_FILE, config, state, fetch, { join });
     if (action === 'pull') {
       const next = migrate(remote);
+      if (join) joinSync.done(config, state);
       for (const key of Object.keys(state)) delete state[key];
       Object.assign(state, next);
       persist(state);
@@ -91,6 +94,7 @@ async function syncNow({ quiet = false } = {}) {
     } else if (!quiet) {
       toast(action === 'push' ? 'Synced: uploaded this device’s changes' : 'Already in sync');
     }
+    if (join && action !== 'pull') joinSync.done(config);
     syncState.lastOk = Date.now();
     syncState.error = null;
   } catch (err) {
