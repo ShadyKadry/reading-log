@@ -50,7 +50,7 @@ npm run icons  # regenerate the PNG icons
 
 ## How it's built
 
-Plain HTML, CSS and JavaScript modules. `js/reading.js` holds all the logic (pure functions, tested in `tests/`). Each screen is a module in `js/views/`. The service worker is network-first, so the app updates whenever you're online and still opens offline. GitHub Actions runs the tests and deploys to GitHub Pages on every push to `main`.
+Plain HTML, CSS and JavaScript modules. `js/reading.js` holds all the logic (pure functions, tested in `tests/`). Each screen is a module in `js/views/`. The app opens from files stored on the device, so it starts at once even offline; a new version downloads in the background (`sw.js`, `js/updates.js`). GitHub Actions runs the tests and deploys to GitHub Pages on every push to `main`.
 
 ## License
 

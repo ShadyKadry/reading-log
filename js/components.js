@@ -7,7 +7,7 @@ import { fmtDate } from './dates.js';
 export const stat = (value, label) =>
   `<div class="stat"><div class="stat-value">${esc(value)}</div><div class="stat-label">${esc(label)}</div></div>`;
 
-export const stars = (n) => (n ? `<span class="stars" aria-label="${n} of 5 stars">${'★'.repeat(n)}${'☆'.repeat(5 - n)}</span>` : '');
+export const stars = (n) => (n ? `<span class="stars" role="img" aria-label="${n} of 5 stars">${'★'.repeat(n)}${'☆'.repeat(5 - n)}</span>` : '');
 
 /**
  * Single-series column chart. Each column shows its value above it and has a
